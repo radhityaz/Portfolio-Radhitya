@@ -6,7 +6,7 @@ import { useRef } from 'react'
 import { useLanguage } from '@/context/LanguageContext'
 
 const About = () => {
-  const { language } = useLanguage()
+  const { t } = useLanguage()
   const sectionRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -26,9 +26,9 @@ const About = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl font-bold mb-6 dark:text-white">{language === 'id' ? 'Tentang Saya' : 'About Me'}</h2>
+          <h2 className="text-4xl font-bold mb-6 dark:text-white">{t('about.title')}</h2>
           <p className="text-gray-600 dark:text-gray-300 px-8 text-xl">
-            {language === 'id' ? 'Kenali saya lebih baik dan apa yang mendorong semangat saya terhadap teknologi dan teknik.' : 'Get to know me better and what drives my passion for technology and engineering.'}
+            {t('about.subtitle')}
           </p>
         </motion.div>
 
@@ -60,18 +60,18 @@ const About = () => {
           >
             <h3 className="text-3xl font-semibold mb-6 dark:text-white">Radhitya Guntoro Adhi</h3>
             <p className="text-gray-600 dark:text-gray-300 mb-6 text-xl leading-relaxed">
-              {language === 'id' ? 'Saya adalah mahasiswa Teknik Industri di Institut Teknologi Bandung (ITB), angkatan 2023, dengan rencana lulus pada tahun 2027.' : "I'm an Industrial Engineering student at Institut Teknologi Bandung (ITB), class of 2023, with an expected graduation in 2027."}
+              {t('about.intro')}
             </p>
             <p className="text-gray-600 dark:text-gray-300 mb-6 text-xl leading-relaxed">
-              {language === 'id' ? 'Saya sangat percaya bahwa supremasi sipil dan kebebasan individu adalah nilai-nilai penting dalam setiap peradaban. Saat ini, saya sedang mengembangkan aplikasi perencana & pelacak studi berbasis AI untuk membantu mahasiswa mengatur waktu belajar mereka dengan lebih efektif.' : 'I firmly believe that civil supremacy and individual freedom are essential values in any civilization. Currently, I am developing an AI-based study planner & tracker app to help students manage their study time more effectively.'}
+              {t('about.belief')}
             </p>
             <p className="text-gray-600 dark:text-gray-300 mb-6 text-xl leading-relaxed">
-              {language === 'id' ? 'Selain itu, saya senang mendiskusikan tren teknologi dan tetap mengikuti perkembangan terbaru dalam pemrograman. Dalam jangka pendek, saya fokus pada peningkatan performa akademik, membangun portofolio digital, dan meningkatkan keterampilan pengembangan web saya.' : 'In addition, I enjoy discussing technology trends and staying updated on the latest developments in coding. In the short term, I am focusing on improving my academic performance, building a digital portfolio, and enhancing my web development skills.'}
+              {t('about.interest')}
             </p>
             <p className="text-gray-600 dark:text-gray-300 mb-10 text-xl max-w-3xl mx-auto leading-relaxed">
-              {language === 'id' ? 'Sebagai mahasiswa Teknik Industri, saya juga memiliki minat yang besar dalam Perencanaan dan Pengendalian Produksi, Riset Operasional, serta penerapan teknologi dalam strategi bisnis.' : 'As an Industrial Engineering student, I also have a keen interest in Production Planning and Control, Operational Research, and the application of technology in business strategies.'}
+              {t('about.focus')}
             </p>
-            
+
           </motion.div>
         </div>
       </div>
