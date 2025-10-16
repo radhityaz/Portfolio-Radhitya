@@ -5,6 +5,7 @@
     "skills": "Keahlian",
     "projects": "Proyek",
     "experience": "Pengalaman",
+    "careerGoals": "Tujuan Karir",
     "contact": "Kontak"
   },
   "hero": {
@@ -13,6 +14,53 @@
     "description": "Bersemangat dalam analisis data, perencanaan produksi, dan pengembangan web. Saat ini sedang mengembangkan aplikasi perencana & pelacak studi berbasis AI.",
     "viewProjects": "Lihat Proyek",
     "contactMe": "Hubungi Saya"
+  },
+  "about": {
+    "title": "Tentang Saya",
+    "subtitle": "Kenali saya lebih baik dan apa yang mendorong semangat saya terhadap teknologi dan teknik.",
+    "intro": "Saya adalah mahasiswa Teknik Industri di Institut Teknologi Bandung (ITB), angkatan 2023, dengan rencana lulus pada tahun 2027.",
+    "belief": "Saya sangat percaya bahwa supremasi sipil dan kebebasan individu adalah nilai-nilai penting dalam setiap peradaban. Saat ini, saya sedang mengembangkan aplikasi perencana & pelacak studi berbasis AI untuk membantu mahasiswa mengatur waktu belajar mereka dengan lebih efektif.",
+    "interest": "Selain itu, saya senang mendiskusikan tren teknologi dan tetap mengikuti perkembangan terbaru dalam pemrograman. Dalam jangka pendek, saya fokus pada peningkatan performa akademik, membangun portofolio digital, dan meningkatkan keterampilan pengembangan web saya.",
+    "focus": "Sebagai mahasiswa Teknik Industri, saya juga memiliki minat yang besar dalam Perencanaan dan Pengendalian Produksi, Riset Operasional, serta penerapan teknologi dalam strategi bisnis."
+  },
+  "skills": {
+    "title": "Keahlian Saya",
+    "subtitle": "Teknologi dan alat yang saya gunakan",
+    "categories": {
+      "programming": "Bahasa Pemrograman",
+      "frameworks": "Framework & Library",
+      "databases": "Database",
+      "other": "Alat Lainnya"
+    }
+  },
+  "projects": {
+    "title": "Proyek Unggulan",
+    "subtitle": "Beberapa karya terbaru saya",
+    "inProgress": "Sedang Berlangsung",
+    "viewLive": "Lihat Live",
+    "viewCode": "Lihat Kode"
+  },
+  "experience": {
+    "title": "Pengalaman",
+    "subtitle": "Perjalanan profesional dan ekstrakurikuler saya",
+    "present": "Sekarang"
+  },
+  "careerGoals": {
+    "title": "Tujuan Karir",
+    "subtitle": "Visi saya untuk masa depan"
+  },
+  "contact": {
+    "title": "Mari Terhubung",
+    "subtitle": "Jangan ragu untuk menghubungi saya untuk kolaborasi atau sekadar mengobrol",
+    "form": {
+      "name": "Nama",
+      "email": "Email",
+      "message": "Pesan",
+      "send": "Kirim Pesan",
+      "sending": "Mengirim..."
+    },
+    "success": "Pesan berhasil dikirim!",
+    "error": "Gagal mengirim pesan. Silakan coba lagi."
   },
   "footer": {
     "subtitle": "Mahasiswa Teknik Industri ITB",
