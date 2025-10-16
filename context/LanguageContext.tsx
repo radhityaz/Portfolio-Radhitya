@@ -1,16 +1,34 @@
 'use client'
 import { createContext, useState, useEffect, ReactNode, useContext } from 'react';
+import en from '@/translations/en.json';
+import id from '@/translations/id.json';
+
+// Define translation types
+type TranslationKeys = typeof en;
+type NestedKeyOf<ObjectType extends object> = {
+  [Key in keyof ObjectType & (string | number)]: ObjectType[Key] extends object
+    ? `${Key}` | `${Key}.${NestedKeyOf<ObjectType[Key]>}`
+    : `${Key}`;
+}[keyof ObjectType & (string | number)];
 
 // Define the shape of the context value
 interface LanguageContextProps {
   language: string;
   toggleLanguage: () => void;
+  t: (key: string) => string;
 }
+
+// Translations object
+const translations: Record<string, TranslationKeys> = {
+  en,
+  id,
+};
 
 // Create the context with a default value
 export const LanguageContext = createContext<LanguageContextProps>({
-  language: 'en', // Default language
-  toggleLanguage: () => { console.warn('toggleLanguage function called without a Provider'); }, // Default no-op function
+  language: 'en',
+  toggleLanguage: () => { console.warn('toggleLanguage function called without a Provider'); },
+  t: (key: string) => key,
 });
 
 // Define the props for the provider component
@@ -18,19 +36,38 @@ interface LanguageProviderProps {
   children: ReactNode;
 }
 
+// Helper function to get nested translation
+const getNestedTranslation = (obj: any, path: string): string => {
+  const keys = path.split('.');
+  let result = obj;
+
+  for (const key of keys) {
+    if (result && typeof result === 'object' && key in result) {
+      result = result[key];
+    } else {
+      return path; // Return the key if translation not found
+    }
+  }
+
+  return typeof result === 'string' ? result : path;
+};
+
 // Create the provider component
 export const LanguageProvider = ({ children }: LanguageProviderProps) => {
-  const [language, setLanguage] = useState('en'); // Default language state
+  const [language, setLanguage] = useState('en');
+
+  // Translation function
+  const t = (key: string): string => {
+    const translation = translations[language];
+    return getNestedTranslation(translation, key);
+  };
 
   // Function to toggle the language
   const toggleLanguage = () => {
     setLanguage((prevLang) => {
       const newLang = prevLang === 'id' ? 'en' : 'id';
-      // Persist the new language preference
       try {
         localStorage.setItem('language', newLang);
-        // Optionally dispatch an event if needed elsewhere, though context is preferred
-        // window.dispatchEvent(new Event('languageChange'));
       } catch (error) {
         console.error("Failed to access localStorage:", error);
       }
@@ -40,7 +77,7 @@ export const LanguageProvider = ({ children }: LanguageProviderProps) => {
 
   // Effect to load the saved language from localStorage when the component mounts
   useEffect(() => {
-    let storedLang = 'en'; // Default to English if localStorage is not available or empty
+    let storedLang = 'en';
     try {
       const item = localStorage.getItem('language');
       if (item === 'id' || item === 'en') {
@@ -50,11 +87,10 @@ export const LanguageProvider = ({ children }: LanguageProviderProps) => {
       console.error("Failed to access localStorage:", error);
     }
     setLanguage(storedLang);
-  }, []); // Empty dependency array ensures this runs only once on mount
+  }, []);
 
-  // Provide the language state and toggle function to children components
   return (
-    <LanguageContext.Provider value={{ language, toggleLanguage }}>
+    <LanguageContext.Provider value={{ language, toggleLanguage, t }}>
       {children}
     </LanguageContext.Provider>
   );
