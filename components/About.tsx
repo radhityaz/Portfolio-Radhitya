@@ -2,36 +2,16 @@
 
 import Image from 'next/image'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { useRef, useState, useEffect } from 'react'
-import WordAnimation from './WordAnimation';
-import PhotoGallery from './PhotoGallery';
+import { useRef } from 'react'
+import { useLanguage } from '@/context/LanguageContext'
 
 const About = () => {
-  const [language, setLanguage] = useState('en')
+  const { language } = useLanguage()
   const sectionRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'end start']
   })
-
-  useEffect(() => {
-    const storedLanguage = localStorage.getItem('language')
-    if (storedLanguage) {
-      setLanguage(storedLanguage)
-    }
-
-    const handleLanguageChange = () => {
-      const storedLanguage = localStorage.getItem('language')
-      if (storedLanguage) {
-        setLanguage(storedLanguage)
-      }
-    }
-
-    window.addEventListener('languageChange', handleLanguageChange)
-    return () => {
-      window.removeEventListener('languageChange', handleLanguageChange)
-    }
-  }, [])
   
   const imageY = useTransform(scrollYProgress, [0, 1], ["5%", "-5%"])
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "5%"])

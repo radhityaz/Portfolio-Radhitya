@@ -2,8 +2,11 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import emailjs from '@emailjs/browser'
+import { useLanguage } from '@/context/LanguageContext'
 
 const Contact = () => {
+  const { t } = useLanguage()
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -25,11 +28,24 @@ const Contact = () => {
     setIsSubmitting(true)
     setSubmitStatus(null)
 
-    // Simulate form submission
     try {
-      // In a real application, you would send this data to your server
-      await new Promise(resolve => setTimeout(resolve, 1500))
-      console.log('Form submitted:', formData)
+      // EmailJS configuration
+      const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID'
+      const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID'
+      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY'
+
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          message: formData.message,
+          to_name: 'Radhitya Guntoro Adhi'
+        },
+        publicKey
+      )
+
       setSubmitStatus('success')
       setFormData({ name: '', email: '', message: '' })
     } catch (error) {
@@ -90,9 +106,9 @@ const Contact = () => {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl font-bold mb-4 dark:text-white">Contact Me</h2>
+          <h2 className="text-3xl font-bold mb-4 dark:text-white">{t('contact.title')}</h2>
           <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Feel free to reach out if you have any questions or would like to collaborate.
+            {t('contact.subtitle')}
           </p>
         </motion.div>
 
@@ -104,11 +120,11 @@ const Contact = () => {
             viewport={{ once: true }}
             className="md:w-1/2"
           >
-            <h3 className="text-xl font-semibold mb-4">Send Me a Message</h3>
+            <h3 className="text-xl font-semibold mb-4 dark:text-white">Send Me a Message</h3>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-                  Name
+                <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  {t('contact.form.name')}
                 </label>
                 <input
                   type="text"
@@ -117,12 +133,13 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                  aria-label="Your name"
                 />
               </div>
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                  Email
+                <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  {t('contact.form.email')}
                 </label>
                 <input
                   type="email"
@@ -131,12 +148,13 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                  aria-label="Your email address"
                 />
               </div>
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
-                  Message
+                <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  {t('contact.form.message')}
                 </label>
                 <textarea
                   id="message"
@@ -145,21 +163,23 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                  aria-label="Your message"
                 ></textarea>
               </div>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-primary hover:bg-primary/90 text-white font-medium py-2 px-6 rounded-md transition-colors duration-300 disabled:opacity-70"
+                className="bg-primary hover:bg-primary/90 text-white font-medium py-2 px-6 rounded-md transition-colors duration-300 disabled:opacity-70 hover:scale-105 transform"
+                aria-label="Submit contact form"
               >
-                {isSubmitting ? 'Sending...' : 'Send Message'}
+                {isSubmitting ? t('contact.form.sending') : t('contact.form.send')}
               </button>
               {submitStatus === 'success' && (
-                <p className="text-green-600 mt-2">Your message has been sent successfully!</p>
+                <p className="text-green-600 dark:text-green-400 mt-2" role="alert">{t('contact.success')}</p>
               )}
               {submitStatus === 'error' && (
-                <p className="text-red-600 mt-2">There was an error sending your message. Please try again.</p>
+                <p className="text-red-600 dark:text-red-400 mt-2" role="alert">{t('contact.error')}</p>
               )}
             </form>
           </motion.div>
@@ -171,8 +191,8 @@ const Contact = () => {
             viewport={{ once: true }}
             className="md:w-1/2"
           >
-            <h3 className="text-xl font-semibold mb-4">Connect With Me</h3>
-            <p className="text-gray-600 mb-6">
+            <h3 className="text-xl font-semibold mb-4 dark:text-white">Connect With Me</h3>
+            <p className="text-gray-600 dark:text-gray-300 mb-6">
               You can also reach me through my social media profiles or send me an email directly.
             </p>
             <div className="space-y-4">
@@ -182,9 +202,10 @@ const Contact = () => {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center text-gray-700 hover:text-primary transition-colors duration-300"
+                  className="flex items-center text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-all duration-300 hover:translate-x-2 transform"
+                  aria-label={`Visit my ${link.name}`}
                 >
-                  <div className="bg-gray-100 p-3 rounded-full mr-4">{link.icon}</div>
+                  <div className="bg-gray-100 dark:bg-gray-800 p-3 rounded-full mr-4 hover:bg-primary hover:text-white transition-colors duration-300">{link.icon}</div>
                   <span>{link.name}</span>
                 </a>
               ))}

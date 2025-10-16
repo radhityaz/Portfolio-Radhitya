@@ -5,6 +5,7 @@
     "skills": "Skills",
     "projects": "Projects",
     "experience": "Experience",
+    "careerGoals": "Career Goals",
     "contact": "Contact"
   },
   "hero": {
@@ -13,6 +14,53 @@
     "description": "Passionate about data analysis, production planning, and web development. Currently developing an AI-based study planner & tracker app.",
     "viewProjects": "View Projects",
     "contactMe": "Contact Me"
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "Get to know me better and what drives my passion for technology and engineering.",
+    "intro": "I'm an Industrial Engineering student at Institut Teknologi Bandung (ITB), class of 2023, with an expected graduation in 2027.",
+    "belief": "I firmly believe that civil supremacy and individual freedom are essential values in any civilization. Currently, I am developing an AI-based study planner & tracker app to help students manage their study time more effectively.",
+    "interest": "In addition, I enjoy discussing technology trends and staying updated on the latest developments in coding. In the short term, I am focusing on improving my academic performance, building a digital portfolio, and enhancing my web development skills.",
+    "focus": "As an Industrial Engineering student, I also have a keen interest in Production Planning and Control, Operational Research, and the application of technology in business strategies."
+  },
+  "skills": {
+    "title": "My Skills",
+    "subtitle": "Technologies and tools I work with",
+    "categories": {
+      "programming": "Programming Languages",
+      "frameworks": "Frameworks & Libraries",
+      "databases": "Databases",
+      "other": "Other Tools"
+    }
+  },
+  "projects": {
+    "title": "Featured Projects",
+    "subtitle": "Some of my recent work",
+    "inProgress": "In Progress",
+    "viewLive": "View Live",
+    "viewCode": "View Code"
+  },
+  "experience": {
+    "title": "Experience",
+    "subtitle": "My professional and extracurricular journey",
+    "present": "Present"
+  },
+  "careerGoals": {
+    "title": "Career Goals",
+    "subtitle": "Where I see myself in the future"
+  },
+  "contact": {
+    "title": "Get In Touch",
+    "subtitle": "Feel free to reach out for collaborations or just a friendly chat",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "send": "Send Message",
+      "sending": "Sending..."
+    },
+    "success": "Message sent successfully!",
+    "error": "Failed to send message. Please try again."
   },
   "footer": {
     "subtitle": "Industrial Engineering Student at ITB",
